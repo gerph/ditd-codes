@@ -18,17 +18,15 @@ Codes chosen for real projects, to find out whether the rules in the
 
 ## Results
 
-No project has been through the whole method yet. The first trial was a
-discussion of this project, and so its code was not chosen independently.
-
-| Project | Version | Author's code | Second code | Agreed code | Notes |
-|---------|---------|:-------------:|:-----------:|:-----------:|-------|
-| [DITD codes](ditd-codes.md) | Draft 1 | | `JA-A` | | The stages were hard to apply to a document. |
+| Trial | What it tested | Main result |
+|-------|----------------|-------------|
+| [DITD codes](ditd-codes.md) | Draft 1, by discussion | The stages were hard to apply to a document. |
+| [Thirteen projects, January 2027](2027-01-projects.md) | Draft 1, with three separate sets of ratings | The removal test contradicted itself, and much of the work cannot be seen from outside. |
 
 ## Recording a trial
 
-Give each project a file in this directory, named after it, and add a row to
-the table above. Copy this into it:
+Give each trial a file in this directory, and add a row to the table above. Do
+not link to private projects. For a single project, copy this into the file:
 
 ```markdown
 # <project>
