@@ -31,7 +31,8 @@ writing.
 * Design and implementation remain close together in a specification. This is
   still open.
 
-## Expected change
+## Later change
 
-When the codes have been tried on other projects, by Gerph and Claude
-together, testing should become `J`, and the code `JAJA`.
+At Draft 2 the code became `JAJA`. By then the rules had been tried on
+[thirteen projects](2027-01-projects.md) by Gerph, Claude and Codex, so testing
+changed from `-` to `J`.

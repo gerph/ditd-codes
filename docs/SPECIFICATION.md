@@ -1,6 +1,6 @@
 # DITD code specification
 
-Draft 1
+Draft 2
 
 A DITD code records who did the work at each of four stages of a project. It
 describes one version of the project.
@@ -32,32 +32,88 @@ as `-` and is not left out. Like the four-character codes (FourCCs) that name
 the parts of a RIFF file, it can be read by eye, and it fits in a single
 32-bit word for a program to store or compare.
 
+## Who chooses the code
+
+The project's author chooses its code. Only the author knows how the work was
+done, and much of it leaves no trace in a repository. Other people can ask
+about a code, or give an opinion of their own, but the author's is the
+project's code.
+
+The author does not have to justify a code, or provide evidence for it.
+
 ## Choosing a letter
 
-Apply the *removal test* to each stage separately:
+For each stage, ask two questions:
 
-1. Take away what the AI made. If the stage is still substantially there,
-   write `H`.
-2. Otherwise, take away what people made, leaving only their requests and
-   approval. If the stage is still substantially there, write `A`.
-3. If neither is true, write `J`.
+* Is the part that people made substantial?
+* Is the part that AI made substantial?
+
+| People's part | AI's part | Letter |
+|---------------|-----------|:------:|
+| Substantial | Not substantial | `H` |
+| Substantial | Substantial | `J` |
+| Not substantial | Substantial | `A` |
+| The stage was not done | | `-` |
+
+A part is **substantial** if the stage would be noticeably poorer without it,
+for the main uses of the product. Use the same measure for both parts.
+
+Judge by importance, and not by size. An AI can quickly produce more code and
+text than a person would, so counting lines overstates its part. Fixes,
+finishing touches and features that few people need are often not substantial,
+whoever made them and however long they took.
 
 If it is still unclear which of two letters is right, choose the one that
-shows more AI.
+shows more AI. The author can say that there was a doubt, and why:
 
-Some consequences of the test:
+```
+DITD code: HJJH (implementation could be H: the AI's part is large, but few people need it)
+```
 
-* `H` means "made by a person". It does not mean that no AI was used. A
-  project that used none can say so in words.
-* Language servers, refactoring tools, formatters and compilers do not change
-  an `H`.
-* Reading and approving work does not change an `A`. Rewriting a substantial
-  part of it makes it a `J`.
+### What counts as people's work
+
+* `H` means that people made it, and not only the author. If a module follows
+  an interface that somebody else designed, the design is `H`.
+* `H` does not mean that no AI was used. A project that used none can say so
+  in words.
+* Work that leaves no trace counts: a discussion about the design, testing by
+  hand, daily use, or feedback from users. The author may mention it beside
+  the code, but does not have to.
+
+### What counts as AI's work
+
+* "AI" means any form of AI, and not only language models.
+* Language servers, refactoring tools, formatters, compilers and generators
+  that do not use AI are only tools. Their output belongs to whoever used
+  them.
+
+### Requests and guidance
+
+Asking for work, and approving it, does not make a person the maker of that
+work. The same is true of general guidance, such as coding standards or agent
+skills: it is a human contribution, but it shapes how the work is done and is
+not the work itself.
+
+Guidance that makes decisions about this project is different. If a person's
+brief sets the structure or the interfaces, that is part of the design.
+
+Reading and approving work does not change an `A`. Rewriting a substantial
+part of it makes it a `J`.
+
+### What counts as documentation
+
+Documentation is what explains the product to the people who use it. Design
+documents, plans and notes for developers or agents belong to the other
+stages.
+
+A README that does not explain how to use the product is not documentation. If
+there is nothing else, write `-`.
 
 ## What the code covers
 
-The code covers the project's own work. Leave out work that came from
-elsewhere, such as third-party libraries.
+The code describes the product, which may be more than its repository holds.
+Include the author's own components and tests that are kept elsewhere, if they
+are part of the product. Leave out third-party work, such as libraries.
 
 Where parts of a project differ greatly, give the code for the whole project,
 then the exceptions:
@@ -65,6 +121,9 @@ then the exceptions:
 ```
 DITD code: HJAA (the importers directory is HAAA)
 ```
+
+For a fork, give the code for the whole project, and say separately what the
+code is for the changes, if that is useful.
 
 ### Projects that are not software
 
@@ -86,9 +145,9 @@ article is the implementation, and documentation is `-`.
 A project's code changes as the project does. This is normal, and a change in
 either direction is only a description of what happened.
 
-* Judge the whole project as it stands, not only the latest work. A small
-  AI-written addition to a large program written by hand leaves an `H` as it
-  is. Once such additions are a substantial part, the letter becomes `J`.
+* Judge the whole project as it stands, not only the latest work. AI-written
+  additions to a program written by hand leave an `H` as it is, until they
+  become a substantial part. The letter is then `J`.
 * Check the code at each release. Say which version it describes when that
   may not be clear: `DITD code: HJAA, as of version 1.20`.
 * Where the history is of interest, record each change of code in the
@@ -199,7 +258,7 @@ These projects are invented.
 
 ## What a code does not show
 
-* It is the author's own statement, and is not proof.
+* It is the author's own description, and is not proof.
 * It does not measure quality, safety or originality.
 * It does not settle copyright or licensing.
 * It does not replace a project's rules for contributions.

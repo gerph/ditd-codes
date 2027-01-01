@@ -30,11 +30,46 @@ No code is better than another. The CD codes became a selling point, and that
 made them less useful as information. Badges therefore use one colour for every
 code.
 
+### The author chooses the code
+
+A code describes work that only the author saw. In the
+[first large trial](../trials/2027-01-projects.md), people outside could not
+see testing by hand or discussions about design. Codes chosen by others would
+be judgements, and not descriptions.
+
+Authors do not have to explain work that leaves no trace. Nobody would expect
+a note about a day spent designing with other people in a room, so the codes do
+not ask for one.
+
+### Two questions replaced the removal test
+
+Draft 1 asked whether a stage would survive if the AI's work were taken away,
+and then whether it would survive without the people's. It also said that
+substantial AI work makes a `J`. An old project with a lot of recent AI work
+could be `H` by the first rule and `J` by the second. Draft 2 asks the same
+question about each part, so the two sides are treated alike.
+
+### "AI" means any form of AI
+
+Language models are common now. Other kinds will follow, and the codes do not
+tell them apart.
+
+### A README can be too small to be documentation
+
+If it does not explain how to use the product, it is closer to metadata.
+
+### Documentation means the product's, not the project's
+
+Design documents and notes for agents are written in large amounts when agents
+are used. Counting them would hide who wrote the manual that users read.
+
 ## Recommended, and to be tested by the trials
 
 | Question | Current answer | Reasons, and the alternative |
 |----------|----------------|------------------------------|
-| How is a letter chosen? | The removal test | Two people should reach the same letter. Percentages were not used, because they are hard to measure and look more exact than they are. |
+| What does "substantial" mean? | The stage would be noticeably poorer without it, for the product's main uses | Counting lines overstates AI work, because an AI can write so much so quickly. Percentages also look more exact than they are. Importance is a matter of opinion, but the author is the person best placed to have one. |
+| Do skills and other guidance change a letter? | General guidance does not; decisions about this project count as design | Preparing guidance is real human work. If it changed the letter, though, almost nothing made by an agent would be `A`, and readers would not learn who made the work. |
+| Does the code cover the repository or the product? | The product | Some products are put together from several of the author's repositories. Somebody who sees only one of them may expect a different code. |
 | Is `J` needed? | Yes | With only `H` and `A`, most projects could drift towards `AAAA`. The CD code also suffered from having no way to show mixed work. |
 | `J` or `C` for shared work? | `J` | `C` could be read as "computer" or "Claude". `C` would match APLS. |
 | Does `H` allow slight AI help? | Yes | It keeps `H` useful. A strict "no AI" `H` is easier to define, but would move most projects to `J`. |
@@ -48,11 +83,15 @@ code.
 
 ## Open
 
-* Do two people choose the same letters for the same project?
-* Where does "substantially" fall in practice, especially between `J` and `A`?
-* How should a long-lived project be judged, when most of its code was written
-  by hand but most of its recent work was not?
-* Does design need a clearer rule? It often happens in conversation, and leaves
-  less evidence than code does.
+* Is importance a better measure than size? A large part that few people use,
+  and a small one that everybody needs, are hard to compare. Most of the value
+  of a project may come from its early work, while most of the effort goes into
+  finishing it.
+* Would two authors who know the same project choose the same letters? The
+  trials so far compare an author with outsiders, which is a different
+  question.
+* When an agent ports a person's program to another language, how much of the
+  implementation is the person's? In the one trial of this, the author chose
+  `A`.
 * Where does design end and implementation begin in a specification? Choosing
   the exact wording of a rule is partly design.

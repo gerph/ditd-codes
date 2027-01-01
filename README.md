@@ -1,6 +1,6 @@
 # DITD codes: who did the work, in four letters
 
-[![DITD: JA-A](https://img.shields.io/static/v1?label=DITD&message=JA-A&color=lightgrey)](#this-projects-code)
+[![DITD: JAJA](https://img.shields.io/static/v1?label=DITD&message=JAJA&color=lightgrey)](#this-projects-code)
 
 A DITD code shows how people and AI shared the work on a project. It has one
 letter for each of four stages: **D**esign, **I**mplementation, **T**esting
@@ -32,13 +32,17 @@ together, and an AI wrote the tests and the documentation.
 
 ## Choosing a code
 
-Take each stage in turn, and apply the *removal test*:
+The author of a project chooses its code. Take each stage in turn, and ask
+whether the part that people made is substantial, and whether the part that AI
+made is substantial:
 
-1. Take away what the AI made. If the stage is still substantially there,
-   write `H`.
-2. Otherwise, take away what people made, leaving only their requests and
-   approval. If the stage is still substantially there, write `A`.
-3. If neither is true, write `J`.
+* If only the people's part is, write `H`.
+* If only the AI's part is, write `A`.
+* If both are, write `J`.
+
+A part is substantial if the stage would be noticeably poorer without it, for
+the main uses of the product. Judge by importance, and not by the number of
+lines.
 
 The [specification](docs/SPECIFICATION.md) has the details, with examples.
 
@@ -72,14 +76,16 @@ the project does. Check it at each release.
 
 ## This project's code
 
-DITD code: JA-A (design: joint, implementation: AI, testing: none yet,
+DITD code: JAJA (design: joint, implementation: AI, testing: joint,
 documentation: AI)
 
 * Design: joint. Gerph proposed the code, its stages and its letters. Claude
-  proposed the rules for choosing them.
+  proposed the rules for choosing them, which were revised together after the
+  trials.
 * Implementation: AI. The product here is the specification, which Claude
   wrote.
-* Testing: none yet. The tests are the trials on other projects.
+* Testing: joint. Gerph, Claude and Codex each rated
+  [thirteen projects](trials/2027-01-projects.md).
 * Documentation: AI. Claude wrote this README and the background.
 
 ## Licence
