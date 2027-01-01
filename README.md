@@ -1,0 +1,87 @@
+# DITD codes: who did the work, in four letters
+
+[![DITD: JA-A](https://img.shields.io/static/v1?label=DITD&message=JA-A&color=lightgrey)](#this-projects-code)
+
+A DITD code shows how people and AI shared the work on a project. It has one
+letter for each of four stages: **D**esign, **I**mplementation, **T**esting
+and **D**ocumentation. The style comes from the three-letter codes on CDs,
+such as AAD and DDD, which showed which stages of a recording were analogue
+and which were digital.
+
+The codes describe how the work was done. They make no judgement about it,
+and no code is better than another.
+
+**Status:** this is a draft. The codes are being tried on real projects, and
+the rules may change as a result.
+
+## Reading a code
+
+| Design | Implementation | Testing | Documentation |
+|:------:|:--------------:|:-------:|:-------------:|
+| **H**  | **J**          | **A**   | **A**         |
+
+`HJAA` means that a person designed the project, a person and an AI wrote it
+together, and an AI wrote the tests and the documentation.
+
+| Letter | Meaning |
+|:------:|---------|
+| `H` | Human: a person made it. Tools, including AI, may have helped in small ways. |
+| `J` | Joint: a person and an AI each made a substantial part. |
+| `A` | AI: an AI made it at a person's request. |
+| `-` | None: this stage was not done. |
+
+## Choosing a code
+
+Take each stage in turn, and apply the *removal test*:
+
+1. Take away what the AI made. If the stage is still substantially there,
+   write `H`.
+2. Otherwise, take away what people made, leaving only their requests and
+   approval. If the stage is still substantially there, write `A`.
+3. If neither is true, write `J`.
+
+The [specification](docs/SPECIFICATION.md) has the details, with examples.
+
+## Adding a code to a project
+
+Put one line near the top of the README:
+
+```
+DITD code: HJAA (design: human, implementation: joint, testing: AI, documentation: AI)
+```
+
+A badge can be used as well. Change `HJAA` in both places:
+
+```markdown
+![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)
+```
+
+The code describes the project as it is now, so it is expected to change as
+the project does. Check it at each release.
+
+## Documentation
+
+* [Specification](docs/SPECIFICATION.md): the stages, the letters, how to
+  choose them, and where to put the code.
+* [Background](docs/BACKGROUND.md): the original proposal, and the research
+  into the CD codes and similar schemes.
+* [Deliberations](docs/DELIBERATIONS.md): what has been decided and why, and
+  what is still open.
+* [Trials](trials/README.md): codes chosen for real projects, and what was
+  learnt from them.
+
+## This project's code
+
+DITD code: JA-A (design: joint, implementation: AI, testing: none yet,
+documentation: AI)
+
+* Design: joint. Gerph proposed the code, its stages and its letters. Claude
+  proposed the rules for choosing them.
+* Implementation: AI. The product here is the specification, which Claude
+  wrote.
+* Testing: none yet. The trials are the tests.
+* Documentation: AI. Claude wrote this README and the background.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

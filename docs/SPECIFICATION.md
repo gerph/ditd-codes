@@ -1,0 +1,185 @@
+# DITD code specification
+
+Draft 1
+
+A DITD code records who did the work at each of four stages of a project. It
+describes one version of the project.
+
+## Form
+
+A code is four characters, in this order, with nothing between them:
+
+| Position | Stage | Question it answers |
+|:--------:|-------|---------------------|
+| 1 | Design | Who decided what it does, how it is structured and how its interfaces work? |
+| 2 | Implementation | Who wrote the code? For a project which is not software, who made the thing itself? |
+| 3 | Testing | Who devised and wrote the tests, or did the testing by hand? |
+| 4 | Documentation | Who wrote the manual, help and README? |
+
+Each character is one of these:
+
+| Character | Meaning | Typical case |
+|:---------:|---------|--------------|
+| `H` | Human. A person made it. | Written by hand, with a language server, refactoring tools, completion, or answers to questions. |
+| `J` | Joint. A person and an AI each made a substantial part. | An AI drafted it and a person reworked it, or each wrote different parts. |
+| `A` | AI. An AI made it at a person's request. | A person asked, read the result, and accepted it or sent it back for changes. |
+| `-` | None. The stage was not done. | A small program with no tests. |
+
+The letters are always capitals.
+
+## Choosing a letter
+
+Apply the *removal test* to each stage separately:
+
+1. Take away what the AI made. If the stage is still substantially there,
+   write `H`.
+2. Otherwise, take away what people made, leaving only their requests and
+   approval. If the stage is still substantially there, write `A`.
+3. If neither is true, write `J`.
+
+If it is still unclear which of two letters is right, choose the one that
+shows more AI.
+
+Some consequences of the test:
+
+* `H` means "made by a person". It does not mean that no AI was used. A
+  project that used none can say so in words.
+* Language servers, refactoring tools, formatters and compilers do not change
+  an `H`.
+* Reading and approving work does not change an `A`. Rewriting a substantial
+  part of it makes it a `J`.
+
+## What the code covers
+
+The code covers the project's own work. Leave out work that came from
+elsewhere, such as third-party libraries.
+
+Where parts of a project differ greatly, give the code for the whole project,
+then the exceptions:
+
+```
+DITD code: HJAA (the importers directory is HAAA)
+```
+
+## Changes over time
+
+A project's code changes as the project does. This is normal, and a change in
+either direction is only a description of what happened.
+
+* Judge the whole project as it stands, not only the latest work. A small
+  AI-written addition to a large program written by hand leaves an `H` as it
+  is. Once such additions are a substantial part, the letter becomes `J`.
+* Check the code at each release. Say which version it describes when that
+  may not be clear: `DITD code: HJAA, as of version 1.20`.
+* Where the history is of interest, record each change of code in the
+  changelog, or in a table.
+
+For example, an invented program might have this history:
+
+| Version | Code | What changed |
+|---------|:----:|--------------|
+| 1.00 | `HH-H` | Written by hand, with no tests. |
+| 1.10 | `HHAH` | An AI wrote a test suite. |
+| 1.20 | `HJAH` | An AI wrote file importers, which are now a substantial part. |
+| 2.00 | `HJJH` | The author replaced many of the tests. |
+
+## Human review
+
+The code says who made the work. It does not say whether anybody checked it.
+Where that matters to readers, add a sentence beside the code. For example:
+
+* "I have read all the code."
+* "I have tested it, but have not read all of it."
+
+## Where to put the code
+
+### In the README
+
+Put the code near the top, in plain text. Spelling out the stages means that
+nobody needs to look them up:
+
+```
+DITD code: HJAA (design: human, implementation: joint, testing: AI, documentation: AI)
+```
+
+The same line works in a help file, a manual or a program's "About"
+information.
+
+A badge can be added. Use the same neutral colour for every code, so that the
+colour does not suggest that one is better than another:
+
+```markdown
+![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)
+```
+
+### As a section
+
+A short section can explain the letters:
+
+```markdown
+## How this was made
+
+DITD code: HJAA, as of version 1.20.
+
+- Design: human. The interface and file format are my own.
+- Implementation: joint. I wrote the core; an AI wrote the importers.
+- Testing: AI, from my list of cases.
+- Documentation: AI.
+
+I have read all the code.
+```
+
+### For tools
+
+A project that wants a machine-readable record can use an
+[AI-DECLARATION.md](https://ai-declaration.md/) file, whose first four
+processes are the same stages. This one matches `HJAA`:
+
+```yaml
+---
+version: "0.1.2"
+level: copilot
+processes:
+  design: none
+  implementation: pair
+  testing: copilot
+  documentation: copilot
+---
+## Notes
+- DITD code: HJAA.
+```
+
+The scales do not match exactly. The nearest equivalents are:
+
+| DITD | AI-DECLARATION.md levels |
+|:----:|--------------------------|
+| `H` | `none` or `hint` |
+| `J` | `assist` or `pair` |
+| `A` | `copilot` or `auto` |
+
+That format requires the overall `level` to be the highest one used.
+
+### In commits
+
+Nothing new is needed. Trailers such as `Assisted-by:` and `Co-Authored-By:`
+already record AI involvement in single commits, and are useful evidence when
+choosing the letters.
+
+## Examples
+
+These projects are invented.
+
+| Code | Project |
+|:----:|---------|
+| `HHHH` | A module written by hand, with an editor's completion. |
+| `HHJA` | An older program that has gained AI-written help and some extra tests. |
+| `HJAA` | A tool designed by its author and built alongside an agent. |
+| `JAAA` | A design worked out in discussion with an AI, then built by an agent. |
+| `AA-A` | "Write me a script that does this", used as it came. |
+
+## What a code does not show
+
+* It is the author's own statement, and is not proof.
+* It does not measure quality, safety or originality.
+* It does not settle copyright or licensing.
+* It does not replace a project's rules for contributions.
