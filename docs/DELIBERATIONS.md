@@ -43,7 +43,8 @@ code.
 | Is human review part of the code? | No, a sentence beside it | The code says who made the work. "Reviewed" needs words to be clear. A fifth letter was the alternative. |
 | Is the review sentence required? | Recommended only | Requiring it would tell readers more, but might put authors off using the codes. |
 | What is used for a stage that was not done? | `-` | Without it, a project with no tests has no accurate code. |
-| What does implementation mean for a project that is not software? | Making the thing itself | This repository needed an answer, because its product is a document. |
+| What do the stages mean for a project that is not software? | Each has a general meaning, and a question separates implementation from documentation | The [trial on this project](../trials/ditd-codes.md) showed that definitions written only for software were hard to apply to a document. |
+| Are the codes for all creative work? | No, for software and similar projects | The stages need a product, a way to test it and an explanation of it. Other works can be described, but the code says less about them. |
 
 ## Open
 
@@ -53,3 +54,5 @@ code.
   by hand but most of its recent work was not?
 * Does design need a clearer rule? It often happens in conversation, and leaves
   less evidence than code does.
+* Where does design end and implementation begin in a specification? Choosing
+  the exact wording of a rule is partly design.

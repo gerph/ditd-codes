@@ -79,7 +79,7 @@ documentation: AI)
   proposed the rules for choosing them.
 * Implementation: AI. The product here is the specification, which Claude
   wrote.
-* Testing: none yet. The trials are the tests.
+* Testing: none yet. The tests are the trials on other projects.
 * Documentation: AI. Claude wrote this README and the background.
 
 ## Licence

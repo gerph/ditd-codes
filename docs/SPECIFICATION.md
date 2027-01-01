@@ -9,12 +9,12 @@ describes one version of the project.
 
 A code is four characters, in this order, with nothing between them:
 
-| Position | Stage | Question it answers |
-|:--------:|-------|---------------------|
-| 1 | Design | Who decided what it does, how it is structured and how its interfaces work? |
-| 2 | Implementation | Who wrote the code? For a project which is not software, who made the thing itself? |
-| 3 | Testing | Who devised and wrote the tests, or did the testing by hand? |
-| 4 | Documentation | Who wrote the manual, help and README? |
+| Position | Stage | In general | In software, who... |
+|:--------:|-------|------------|---------------------|
+| 1 | Design | Deciding what it should be | decided what it does, how it is structured and how its interfaces work? |
+| 2 | Implementation | Making it | wrote the code? |
+| 3 | Testing | Finding out whether it works | devised and wrote the tests, or did the testing by hand? |
+| 4 | Documentation | Explaining it to others | wrote the manual, help and README? |
 
 Each character is one of these:
 
@@ -26,6 +26,11 @@ Each character is one of these:
 | `-` | None. The stage was not done. | A small program with no tests. |
 
 The letters are always capitals.
+
+A code always has four characters, because a stage that was not done is shown
+as `-` and is not left out. Like the four-character codes (FourCCs) that name
+the parts of a RIFF file, it can be read by eye, and it fits in a single
+32-bit word for a program to store or compare.
 
 ## Choosing a letter
 
@@ -60,6 +65,21 @@ then the exceptions:
 ```
 DITD code: HJAA (the importers directory is HAAA)
 ```
+
+### Projects that are not software
+
+DITD codes are designed for software. They can also be used for another kind
+of project, if it has a product, a way to test that product, and an explanation
+of it. They are not intended to cover all creative work.
+
+Where the product is itself a document, implementation and documentation can
+look alike. To separate them, ask: **if this were deleted, would the product
+still exist?** If it would, this is documentation. If it would not, this is
+implementation. For a file format, for example, the specification is the
+implementation, and a tutorial about the format is documentation.
+
+Some works, such as an article, have no separate documentation. Writing the
+article is the implementation, and documentation is `-`.
 
 ## Changes over time
 

@@ -18,10 +18,12 @@ Codes chosen for real projects, to find out whether the rules in the
 
 ## Results
 
-There are no results yet.
+No project has been through the whole method yet. The first trial was a
+discussion of this project, and so its code was not chosen independently.
 
 | Project | Version | Author's code | Second code | Agreed code | Notes |
 |---------|---------|:-------------:|:-----------:|:-----------:|-------|
+| [DITD codes](ditd-codes.md) | Draft 1 | | `JA-A` | | The stages were hard to apply to a document. |
 
 ## Recording a trial
 
