@@ -8,6 +8,8 @@ and **D**ocumentation. The style comes from the three-letter codes on CDs,
 such as AAD and DDD, which showed which stages of a recording were analogue
 and which were digital.
 
+DITD is pronounced "DIT-dee", though spelling out the letters is fine too.
+
 The codes describe how the work was done. They make no judgement about it,
 and no code is better than another.
 
