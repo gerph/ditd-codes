@@ -63,6 +63,22 @@ A badge can be used as well. Change `HJAA` in both places:
 The code describes the project as it is now, so it is expected to change as
 the project does. Check it at each release.
 
+## Trying the codes, and commenting
+
+Codes for real projects are the best test of the rules, and so are opinions on
+where the rules are wrong. Please
+[open an issue](https://github.com/gerph/ditd-codes/issues) with either.
+
+To send a code for a project you worked on, include:
+
+* the project, with a link if it is public, and the version
+* the code, with a short reason for each letter if you can
+* any letter you were unsure of, and what made it difficult.
+
+It is especially useful if two people who know the same project each choose a
+code before seeing the other's. Codes sent in may be added to the
+[trials](trials/README.md), so please say if you do not want yours to be.
+
 ## Documentation
 
 * [Specification](docs/SPECIFICATION.md): the stages, the letters, how to
