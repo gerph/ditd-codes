@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}DITD codes: who did the work, in four letters{% endblock %}
+{% block description %}DITD codes show how people and AI shared the work on a project: design, implementation, testing and documentation.{% endblock %}
+{% block main %}
+<h1>Who did the work, in four letters</h1>
+<p class="lead">A DITD code shows how people and AI shared the work on a project. It has one letter for each stage: design, implementation, testing and documentation.</p>
+
+<section id="choose" aria-labelledby="choose-title">
+<h2 id="choose-title"><span class="without-script">An example</span><span class="with-script">Choose a code</span></h2>
+<p class="with-script">For each stage, whose part was substantial? A part is substantial if the stage would be noticeably poorer without it.</p>
+<form class="chooser" data-pages="{{ link('HJAA') }}">
+{% for stage, letter, word, meaning in stages %}
+<fieldset>
+<legend><span class="cell" aria-hidden="true">{{ letter }}</span> {{ stage }}</legend>
+<p class="without-script">{{ meaning }}</p>
+<div class="with-script">
+{% for choice in letters %}
+<label><input type="radio" name="{{ stage | lower }}" value="{{ choice }}"{{ ' checked' if choice == letter }}> {{ {'H': "People's", 'J': "Both", 'A': "AI's", '-': "Not done"}[choice] }}</label>
+{% endfor %}
+</div>
+</fieldset>
+{% endfor %}
+</form>
+<p class="result" aria-live="polite"><a href="{{ link(code) }}">See what {{ code }} means, and how to use it</a></p>
+</section>
+
+<h2>The letters</h2>
+<dl class="stages">
+<div><dt><span class="letter">H</span> Human</dt><dd>People made it. Tools, including AI, may have helped in small ways.</dd></div>
+<div><dt><span class="letter">J</span> Joint</dt><dd>People and AI each made a substantial part.</dd></div>
+<div><dt><span class="letter">A</span> AI</dt><dd>An AI made it, at a person's request.</dd></div>
+<div><dt><span class="letter">-</span> None</dt><dd>The stage was not done.</dd></div>
+</dl>
+
+<h2>Some codes</h2>
+<ul class="examples">
+{% for example, words in examples %}
+<li><a href="{{ link(example) }}">{{ example }}</a> <span>{{ words }}</span></li>
+{% endfor %}
+</ul>
+
+<h2>Why four letters?</h2>
+<p>CDs used to carry a three-letter code, such as AAD or DDD, which showed which stages of a recording were analogue and which were digital. DITD codes do the same for the work in a project. They make no judgement about it, and no code is better than another.</p>
+<p>DITD is pronounced "DIT-dee", though spelling out the letters is fine too.</p>
+<p>The author of a project chooses its code. The <a href="{{ link('specification') }}">specification</a> has the rules, and the <a href="{{ link('trials') }}">trials</a> show them used on real projects.</p>
+{% endblock %}

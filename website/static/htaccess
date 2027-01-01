@@ -1,0 +1,10 @@
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# A code typed in lower case goes to its page, which is in capitals.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} [hja]
+RewriteCond expr "toupper(%{REQUEST_URI}) =~ m#^/([HJA-]{4})/?$#"
+RewriteRule ^[hjaHJA-]{4}/?$ /%1/ [R=301,L]
+</IfModule>

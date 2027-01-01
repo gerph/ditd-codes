@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found - DITD codes{% endblock %}
+{% block description %}There is no page at this address.{% endblock %}
+{% block canonical %}{% endblock %}
+{% block main %}
+<h1>There is no page here</h1>
+<p>The address of a code's page is its four characters, such as <a href="{{ link('HJAA') }}">/HJAA</a>. Each one is H, J, A or a dash.</p>
+<p>You can <a href="{{ link('') }}#choose">choose a code</a> to find its page.</p>
+{% endblock %}

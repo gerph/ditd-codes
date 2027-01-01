@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}: what this DITD code means{% endblock %}
+{% block description %}{{ code }} means {{ summary }}.{% endblock %}
+{% block main %}
+<h1 class="code"><span class="hidden">DITD code {{ code }}</span>
+<span class="cells" aria-hidden="true">{% for stage, letter, word, meaning in stages %}<span class="cell">{{ letter }}</span>{% endfor %}</span></h1>
+<p class="lead">A DITD code shows how people and AI shared the work on a project, with one letter for each of four stages. This is what {{ code }} says.</p>
+
+<dl class="stages">
+{% for stage, letter, word, meaning in stages %}
+<div>
+<dt><span class="letter">{{ letter }}</span> {{ stage }}: {{ word }}</dt>
+<dd>{{ meaning }}</dd>
+</div>
+{% endfor %}
+</dl>
+
+<h2>What it does not say</h2>
+<ul>
+{% for note in notes %}
+<li>{{ note }}</li>
+{% endfor %}
+<li>No code is better than another. It describes how the work was done, and not how good it is.</li>
+<li>It is the author's own description, and is not proof.</li>
+</ul>
+
+<h2>Use this code</h2>
+<p>If it describes your project, put this line near the top of the README:</p>
+<pre class="copy"><code>{{ readme_line }}</code></pre>
+<p>You can add a badge, which links to this page: <span class="badge"><span>DITD</span><span>{{ code }}</span></span></p>
+<pre class="copy"><code>{{ badge }}</code></pre>
+<p>If it does not, <a href="{{ link('') }}#choose">choose another code</a>, or read <a href="{{ link('specification') }}#choosing-a-letter">how to choose each letter</a>.</p>
+{% endblock %}

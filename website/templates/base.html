@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% endblock %}">
+{% block canonical %}
+<link rel="canonical" href="{{ site }}/{{ page }}{{ '/' if page }}">
+{% endblock %}
+<link rel="stylesheet" href="{{ link('style.css') }}">
+<script src="{{ link('site.js') }}" defer></script>
+</head>
+<body>
+<header class="site">
+<a class="name" href="{{ link('') }}">DITD codes</a>
+<nav aria-label="Site">
+<a href="{{ link('specification') }}">Specification</a>
+<a href="{{ link('background') }}">Background</a>
+<a href="{{ link('deliberations') }}">Deliberations</a>
+<a href="{{ link('trials') }}">Trials</a>
+<a href="{{ github }}">GitHub</a>
+</nav>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer class="site">
+{% if draft %}
+<p>This is {{ draft | lower }}. The codes are being tried on real projects, and the rules may change. <a href="{{ github }}/issues">Comments are welcome</a>.</p>
+{% endif %}
+<p>By Gerph, under the <a href="{{ github }}/blob/main/LICENSE">MIT licence</a>.</p>
+</footer>
+</body>
+</html>
