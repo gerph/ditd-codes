@@ -30,6 +30,28 @@ No code is better than another. The CD codes became a selling point, and that
 made them less useful as information. Badges therefore use one colour for every
 code.
 
+### The codes are kept simple
+
+A code is only useful if people write it and readers understand it. If the
+rules are hard to remember, or there are many areas to consider, authors will
+not bother, or will decide that it is too complex and move on.
+
+* **Three choices for the work.** It is hard enough to decide between `H`, `J`
+  and `A`. More levels would be harder to decide between when writing a code,
+  and harder to remember when reading one. (The dash is not a level: it says
+  that there was no work to describe.)
+* **Four kinds of work.** There are many more that could be listed, such as
+  research, review or packaging. Four broad ones can be understood without
+  looking them up, and an author can apply the rules to each in turn.
+
+Detail that does not fit in the code can go in a sentence beside it.
+
+### People are responsible, whatever the code
+
+An agent cannot be responsible for a project. The people who publish it are,
+and that is as true of `AAAA` as of `HHHH`. The codes only explain how the work
+was done, so they must not be read as passing the responsibility to an AI.
+
 ### The author chooses the code
 
 A code describes work that only the author saw. In the

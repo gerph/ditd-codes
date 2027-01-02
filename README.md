@@ -11,7 +11,8 @@ and which were digital.
 DITD is pronounced "DIT-dee", though spelling out the letters is fine too.
 
 The codes describe how the work was done. They make no judgement about it,
-and no code is better than another.
+and no code is better than another. Whatever the code, the people who publish
+a project are responsible for it.
 
 **Status:** this is a draft. The codes are being tried on real projects, and
 the rules may change as a result.

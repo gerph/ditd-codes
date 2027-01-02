@@ -256,6 +256,12 @@ These projects are invented.
 | `JAAA` | A design worked out in discussion with an AI, then built by an agent. |
 | `AA-A` | "Write me a script that does this", used as it came. |
 
+## Responsibility
+
+The people who publish a project are responsible for it, whatever its code. An
+AI cannot be. `AAAA` says that an AI did the work at each stage, and not that
+nobody answers for the result.
+
 ## What a code does not show
 
 * It is the author's own description, and is not proof.
