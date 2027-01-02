@@ -5,6 +5,7 @@ Tests for the codes, and for the site as it is built.
 import html.parser
 import os
 import posixpath
+import struct
 import sys
 
 import pytest
@@ -87,7 +88,12 @@ def test_shared_pages_have_a_card(site):
     assert '<meta property="og:url" content="{}/HJAA/">'.format(build.SITE) in text
     image = text.split('property="og:image" content="')[1].split('"')[0]
     assert image.startswith(build.SITE + "/")
-    assert os.path.isfile(os.path.join(site.output, image[len(build.SITE) + 1:]))
+    with open(os.path.join(site.output, image[len(build.SITE) + 1:]), "rb") as handle:
+        header = handle.read(26)
+    width, height, _, colour_type = struct.unpack(">IIBB", header[16:26])
+    assert 'property="og:image:width" content="{}"'.format(width) in text
+    assert 'property="og:image:height" content="{}"'.format(height) in text
+    assert colour_type == 2, "The picture is not in full colour"
 
 
 def test_every_internal_link_and_anchor_exists(site):

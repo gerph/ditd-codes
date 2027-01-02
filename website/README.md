@@ -29,7 +29,7 @@ The site is written to `output`, which is replaced each time.
 | The front page and the layout of the others | `templates` |
 | The appearance | `static/style.css` |
 | The web site's own code, at the foot of each page | `SITE_CODE` in `build.py` |
-| The picture shown when a page is shared | `card.html`, then save it as `static/card.png` at 1200 by 630 pixels |
+| The picture shown when a page is shared | `card.html`, then save it as `static/share.png` at 1200 by 630 pixels, in full colour |
 | The icon | `static/favicon.svg`, then make `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels) from it |
 
 A new document needs an entry in `DOCUMENTS` in `build.py`. The build stops if
