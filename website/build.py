@@ -35,7 +35,7 @@ DOCUMENTS = {
 }
 
 # How the web site itself was made, shown at the foot of each page.
-SITE_CODE = "JAA-"
+SITE_CODE = "JAJ-"
 
 # The code shown on the front page, and the ones listed below it.
 FRONT_CODE = "HJAA"
