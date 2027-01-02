@@ -55,3 +55,11 @@ site.
 On Apache, the `.htaccess` file sends an address typed in lower case to the
 right page, which needs `mod_rewrite`. The rest of the site works on any
 server.
+
+## Licence
+
+The site is under the project's [MIT licence](../LICENSE), except for the robot
+in `templates/robot.svg`. It is
+"[Question](https://thenounproject.com/term/question/5230277)" by Iconiqu from
+Noun Project, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Keep the credit on any page which shows it.

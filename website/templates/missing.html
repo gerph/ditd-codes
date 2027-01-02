@@ -3,7 +3,9 @@
 {% block description %}There is no page at this address.{% endblock %}
 {% block canonical %}{% endblock %}
 {% block main %}
+{% include "robot.svg" %}
 <h1>There is no page here</h1>
 <p>The address of a code's page is its four characters, such as <a href="{{ link('HJAA') }}">/HJAA</a>. Each one is H, J, A or a dash.</p>
 <p>You can <a href="{{ link('') }}#choose">choose a code</a> to find its page.</p>
+<p class="source">Robot: "<a href="https://thenounproject.com/term/question/5230277">Question</a>" by Iconiqu from Noun Project, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, with its colour changed.</p>
 {% endblock %}
