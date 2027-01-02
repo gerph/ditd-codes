@@ -104,9 +104,9 @@ code before seeing the other's. Codes sent in may be added to the
 DITD code: JAJA (design: joint, implementation: AI, testing: joint,
 documentation: AI)
 
-* Design: joint. Gerph proposed the code, its stages and its letters. Claude
-  proposed the rules for choosing them, which were revised together after the
-  trials.
+* Design: joint. Gerph (Charles Ferguson) proposed the code, its stages and its
+  letters. Claude proposed the rules for choosing them, which were revised
+  together after the trials.
 * Implementation: AI. The product here is the specification, which Claude
   wrote.
 * Testing: joint. Gerph, Claude and Codex each rated

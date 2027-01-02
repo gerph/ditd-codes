@@ -5,11 +5,11 @@ they were on 1 January 2027.
 
 ## The original proposal
 
-The idea was proposed by Gerph. In the early days of CDs, many discs carried a
-three-letter code such as AAD, ADD or DDD, showing which stages of a recording
-were analogue and which were digital. Listeners who were interested in digital
-production could see, for example, that an album was analogue until its final
-mastering.
+The idea was proposed by Gerph (Charles Ferguson). In the early days of CDs,
+many discs carried a three-letter code such as AAD, ADD or DDD, showing which
+stages of a recording were analogue and which were digital. Listeners who were
+interested in digital production could see, for example, that an album was
+analogue until its final mastering.
 
 There is similar interest now in how AI is used. The proposal was a short code
 in the same style, with a letter for each stage of the work:

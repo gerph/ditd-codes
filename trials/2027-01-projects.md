@@ -1,7 +1,7 @@
 # Thirteen projects, January 2027
 
-Projects by Gerph, from 2004 to 2027, rated against Draft 1 of the
-specification. Three sets of codes were chosen separately:
+Projects by Gerph (Charles Ferguson), from 2004 to 2027, rated against Draft 1
+of the specification. Three sets of codes were chosen separately:
 
 * **Gerph**, who knows how the work was done.
 * **Claude** and **Codex**, from the sources, history and documentation only.
