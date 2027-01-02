@@ -8,6 +8,7 @@
 <section id="choose" aria-labelledby="choose-title">
 <h2 id="choose-title"><span class="without-script">An example</span><span class="with-script">Choose a code</span></h2>
 <p class="with-script">For each stage, whose part was substantial? A part is substantial if the stage would be noticeably poorer without it.</p>
+<p class="narrow cells" aria-hidden="true">{% for stage, letter, word, meaning in stages %}<span class="cell">{{ letter }}</span>{% endfor %}</p>
 <form class="chooser" data-pages="{{ link('HJAA') }}">
 {% for stage, letter, word, meaning in stages %}
 <fieldset>

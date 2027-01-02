@@ -40,6 +40,10 @@ li { margin: .3rem 0; }
 .cells { display: inline-flex; font-size: clamp(2rem, 13vw, 5.5rem); letter-spacing: 0; }
 .cells .cell + .cell { border-left: 0; }
 
+/* The chooser shows its letters in a strip where there is no room for all four
+   stages side by side, so that they still read as one code. */
+.narrow.cells { display: none; margin: 1rem 0 1.5rem; }
+
 .stages { margin: 1.5rem 0; }
 .stages > div { display: grid; grid-template-columns: 15rem 1fr; gap: 0 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
 .stages > div:last-child { border-bottom: 1px solid var(--rule); }
@@ -85,6 +89,8 @@ th { border-bottom: 2px solid var(--ink); }
 @media (max-width: 40rem) {
   .stages > div { grid-template-columns: 1fr; }
   .stages dd { padding-left: 1.75rem; }
-  .chooser { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 0; }
+  .narrow.cells { display: inline-flex; }
+  .chooser { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0; }
+  .chooser legend .cell { display: none; }
   .contents { float: none; width: auto; margin: 1.5rem 0; }
 }

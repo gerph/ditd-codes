@@ -8,11 +8,13 @@
   const form = document.querySelector('.chooser');
   if (form) {
     const link = document.querySelector('.result a');
+    const strip = document.querySelectorAll('.narrow .cell');
     const show = function () {
       let code = '';
-      form.querySelectorAll('fieldset').forEach(function (stage) {
+      form.querySelectorAll('fieldset').forEach(function (stage, position) {
         const letter = stage.querySelector('input:checked').value;
         stage.querySelector('.cell').textContent = letter;
+        strip[position].textContent = letter;
         code += letter;
       });
       link.href = form.dataset.pages.replace('HJAA', code);
