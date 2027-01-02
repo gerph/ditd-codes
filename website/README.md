@@ -28,6 +28,8 @@ The site is written to `output`, which is replaced each time.
 | What each letter means on a code's page | `codes.py` |
 | The front page and the layout of the others | `templates` |
 | The appearance | `static/style.css` |
+| The web site's own code, at the foot of each page | `SITE_CODE` in `build.py` |
+| The icon | `static/favicon.svg`, then make `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels) from it |
 
 A new document needs an entry in `DOCUMENTS` in `build.py`. The build stops if
 a document links to a file which does not exist.

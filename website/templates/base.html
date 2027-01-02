@@ -8,6 +8,9 @@
 {% block canonical %}
 <link rel="canonical" href="{{ site }}/{{ page }}{{ '/' if page }}">
 {% endblock %}
+<link rel="icon" href="{{ link('favicon.ico') }}" sizes="32x32">
+<link rel="icon" href="{{ link('favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ link('apple-touch-icon.png') }}">
 <link rel="stylesheet" href="{{ link('style.css') }}">
 <script src="{{ link('site.js') }}" defer></script>
 </head>
@@ -29,7 +32,7 @@
 {% if draft %}
 <p>This is {{ draft | lower }}. The codes are being tried on real projects, and the rules may change. <a href="{{ github }}/issues">Comments are welcome</a>.</p>
 {% endif %}
-<p>This web site was created by an AI agent, Claude, at Gerph's direction.</p>
+<p>This web site was created by an AI agent, Claude, at Gerph's direction. DITD code: <a href="{{ link(site_code) }}">{{ site_code }}</a> ({{ site_summary }}).</p>
 <p>DITD codes are by Gerph, under the <a href="{{ github }}/blob/main/LICENSE">MIT licence</a>.</p>
 </footer>
 </body>

@@ -34,6 +34,9 @@ DOCUMENTS = {
     "trials/ditd-codes.md": "trials/ditd-codes",
 }
 
+# How the web site itself was made, shown at the foot of each page.
+SITE_CODE = "JAA-"
+
 # The code shown on the front page, and the ones listed below it.
 FRONT_CODE = "HJAA"
 EXAMPLES = ("HHHH", "HHJA", "HJAA", "JAAA", "AA-A")
@@ -84,7 +87,8 @@ class Site:
         directory = os.path.join(self.output, page)
         os.makedirs(directory, exist_ok=True)
         html = self.templates.get_template(template).render(
-            link=link, page=page, site=SITE, github=GITHUB, draft=self.draft, **values)
+            link=link, page=page, site=SITE, github=GITHUB, draft=self.draft,
+            site_code=SITE_CODE, site_summary=codes.summary(SITE_CODE), **values)
         with open(os.path.join(directory, filename), "w", encoding="utf-8") as handle:
             handle.write(html)
 
@@ -122,7 +126,7 @@ class Site:
                        summary=codes.summary(code), notes=codes.notes(code),
                        readme_line=codes.readme_line(code),
                        badge=codes.badge_markdown(code, address))
-        for name in ("style.css", "site.js"):
+        for name in ("style.css", "site.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png"):
             shutil.copyfile(os.path.join(HERE, "static", name), os.path.join(self.output, name))
         shutil.copyfile(os.path.join(HERE, "static", "htaccess"),
                         os.path.join(self.output, ".htaccess"))
