@@ -80,6 +80,16 @@ def test_every_code_has_its_own_page(site):
         assert "({}/{})".format(build.SITE, code) in text
 
 
+def test_shared_pages_have_a_card(site):
+    text = read(os.path.join(site.output, "HJAA", "index.html"))
+    title = text.split("<title>")[1].split("</title>")[0]
+    assert '<meta property="og:title" content="{}">'.format(title) in text
+    assert '<meta property="og:url" content="{}/HJAA/">'.format(build.SITE) in text
+    image = text.split('property="og:image" content="')[1].split('"')[0]
+    assert image.startswith(build.SITE + "/")
+    assert os.path.isfile(os.path.join(site.output, image[len(build.SITE) + 1:]))
+
+
 def test_every_internal_link_and_anchor_exists(site):
     pages = {}
     for directory, _, names in os.walk(site.output):

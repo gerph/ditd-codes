@@ -126,7 +126,8 @@ class Site:
                        summary=codes.summary(code), notes=codes.notes(code),
                        readme_line=codes.readme_line(code),
                        badge=codes.badge_markdown(code, address))
-        for name in ("style.css", "site.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png"):
+        for name in ("style.css", "site.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png",
+                     "card.png"):
             shutil.copyfile(os.path.join(HERE, "static", name), os.path.join(self.output, name))
 
 
