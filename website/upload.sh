@@ -23,7 +23,12 @@ done
 python3 build.py
 echo "Copying the site to S3"
 aws s3 sync output/ "s3://$DITD_SITE_BUCKET/" --delete --exclude .ditd-site --no-progress
-echo "Clearing CloudFront's cache"
-aws cloudfront create-invalidation --distribution-id "$DITD_SITE_DISTRIBUTION" --paths '/*' \
-    --query 'Invalidation.Status' --output text
-echo "Site uploaded"
+echo "Clearing CloudFront's cache, which can take a few minutes"
+invalidation=$(aws cloudfront create-invalidation --distribution-id "$DITD_SITE_DISTRIBUTION" \
+    --paths '/*' --query 'Invalidation.Id' --output text)
+if ! aws cloudfront wait invalidation-completed --distribution-id "$DITD_SITE_DISTRIBUTION" \
+    --id "$invalidation"; then
+    echo "The site was uploaded, but CloudFront may still be serving old pages" >&2
+    exit 1
+fi
+echo "Site uploaded, and live"
