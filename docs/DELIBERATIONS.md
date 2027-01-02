@@ -30,6 +30,20 @@ No code is better than another. The CD codes became a selling point, and that
 made them less useful as information. Badges therefore use one colour for every
 code.
 
+### The codes do not take a side
+
+People hold strong and differing opinions about AI, and a code will not change
+them. It gives everybody the same plain description, whatever their reason for
+wanting it. Being open about how the work was done may also help people to
+understand each other, and to discuss it.
+
+### The codes may one day not be needed
+
+If nearly every project had the same code, it would say very little, as
+happened to the CD codes once most recordings were DDD. That would not be a
+failure. The codes are for the time when the answer varies and people want to
+know it.
+
 ### The codes are kept simple
 
 A code is only useful if people write it and readers understand it. If the
@@ -117,3 +131,7 @@ are used. Counting them would hide who wrote the manual that users read.
   `A`.
 * Where does design end and implementation begin in a specification? Choosing
   the exact wording of a rule is partly design.
+* Will authors feel able to give an accurate code? Where opinions are strong,
+  some may leave the code off, or choose one that shows less AI. Nothing in the
+  rules can prevent that. Neutral wording may help, and so may the author being
+  responsible for the code as well as for the project.
