@@ -185,10 +185,11 @@ The same line works in a help file, a manual or a program's "About"
 information.
 
 A badge can be added. Use the same neutral colour for every code, so that the
-colour does not suggest that one is better than another:
+colour does not suggest that one is better than another. Each code has a page
+at `https://ditd-codes.org/` which explains it, for the badge to link to:
 
 ```markdown
-![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)
+[![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)](https://ditd-codes.org/HJAA)
 ```
 
 ### As a section

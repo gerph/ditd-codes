@@ -1,12 +1,16 @@
 # DITD codes: who did the work, in four letters
 
-[![DITD: JAJA](https://img.shields.io/static/v1?label=DITD&message=JAJA&color=lightgrey)](#this-projects-code)
+[![DITD: JAJA](https://img.shields.io/static/v1?label=DITD&message=JAJA&color=lightgrey)](https://ditd-codes.org/JAJA)
 
 A DITD code shows how people and AI shared the work on a project. It has one
 letter for each of four stages: **D**esign, **I**mplementation, **T**esting
 and **D**ocumentation. The style comes from the three-letter codes on CDs,
 such as AAD and DDD, which showed which stages of a recording were analogue
 and which were digital.
+
+The web site, [ditd-codes.org](https://ditd-codes.org), can help you to choose a
+code, and has a page to explain each one, such as
+[ditd-codes.org/HJAA](https://ditd-codes.org/HJAA).
 
 DITD is pronounced "DIT-dee", though spelling out the letters is fine too.
 
@@ -57,10 +61,11 @@ Put one line near the top of the README:
 DITD code: HJAA (design: human, implementation: joint, testing: AI, documentation: AI)
 ```
 
-A badge can be used as well. Change `HJAA` in both places:
+A badge can be used as well, with a link to the page which explains the code.
+Change `HJAA` in all three places:
 
 ```markdown
-![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)
+[![DITD: HJAA](https://img.shields.io/static/v1?label=DITD&message=HJAA&color=lightgrey)](https://ditd-codes.org/HJAA)
 ```
 
 The code describes the project as it is now, so it is expected to change as
@@ -92,6 +97,7 @@ code before seeing the other's. Codes sent in may be added to the
   what is still open.
 * [Trials](trials/README.md): codes chosen for real projects, and what was
   learnt from them.
+* [Web site](website/README.md): how the site is built, tested and uploaded.
 
 ## This project's code
 

@@ -64,6 +64,13 @@ def test_wording_matches_the_specification():
     assert codes.readme_line("HJAA") in specification
 
 
+@pytest.mark.parametrize("source, code", [
+    ("docs/SPECIFICATION.md", "HJAA"), ("README.md", "HJAA"), ("README.md", "JAJA")])
+def test_badges_match_the_documents(source, code):
+    badge = codes.badge_markdown(code, "{}/{}".format(build.SITE, code))
+    assert badge in build.read_source(source)
+
+
 def test_every_code_has_its_own_page(site):
     for code in codes.all_codes():
         text = read(os.path.join(site.output, code, "index.html"))
