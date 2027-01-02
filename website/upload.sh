@@ -1,28 +1,29 @@
 #!/bin/bash
-# Build the web site and copy it to the web server.
+# Build the web site and copy it to its S3 bucket, then clear CloudFront's cache.
 #
-# The destination is not kept here, because this repository is public. Set
-# DITD_SITE_TARGET to the account, host and directory, as scp expects them:
+# The names are not kept here, because this repository is public. Set:
 #
-#   DITD_SITE_TARGET=user@host.example:ditd-codes ./upload.sh
+#   DITD_SITE_BUCKET        the S3 bucket
+#   DITD_SITE_DISTRIBUTION  the CloudFront distribution's id
+#
+# The AWS credentials are the ones which the aws command uses. Files in the
+# bucket which are not part of the site are deleted.
 
 set -eu
 
 cd "$(dirname "$0")"
 
-if [ -z "${DITD_SITE_TARGET:-}" ]; then
-    echo "Set DITD_SITE_TARGET to the destination, such as user@host.example:directory" >&2
-    exit 1
-fi
-case "$DITD_SITE_TARGET" in
-    *:?*) ;;
-    *)
-        echo "DITD_SITE_TARGET must name a host and a directory, such as user@host.example:directory" >&2
+for name in DITD_SITE_BUCKET DITD_SITE_DISTRIBUTION; do
+    if [ -z "${!name:-}" ]; then
+        echo "Set $name before uploading (see the start of this script)" >&2
         exit 1
-        ;;
-esac
+    fi
+done
 
 python3 build.py
-echo "Copying the site to the web server"
-scp -q -r output/. "$DITD_SITE_TARGET"
+echo "Copying the site to S3"
+aws s3 sync output/ "s3://$DITD_SITE_BUCKET/" --delete --exclude .ditd-site --no-progress
+echo "Clearing CloudFront's cache"
+aws cloudfront create-invalidation --distribution-id "$DITD_SITE_DISTRIBUTION" --paths '/*' \
+    --query 'Invalidation.Status' --output text
 echo "Site uploaded"

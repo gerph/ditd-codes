@@ -36,25 +36,27 @@ a document links to a file which does not exist.
 
 ## Testing
 
+Node.js is needed as well, to test the CloudFront function.
+
 ```bash
 python3 -m pytest tests
 ```
 
 ## Uploading
 
-`upload.sh` builds the site and copies it to the web server with `scp`. Set
-`DITD_SITE_TARGET` to the destination:
+The site is kept in an S3 bucket, behind CloudFront. `upload.sh` builds it,
+copies it to the bucket and clears CloudFront's cache. It needs the `aws`
+command, with credentials, and the names of both:
 
 ```bash
-DITD_SITE_TARGET=user@host.example:directory ./upload.sh
+DITD_SITE_BUCKET=bucket DITD_SITE_DISTRIBUTION=id ./upload.sh
 ```
 
-It replaces files, but does not remove a page which is no longer part of the
-site.
-
-On Apache, the `.htaccess` file sends an address typed in lower case to the
-right page, which needs `mod_rewrite`. The rest of the site works on any
-server.
+CloudFront runs `cloudfront/router.js` on each request. It finds the page for
+an address, sends one typed in lower case to the right page, and sends the
+site's other domain names to this one. The function is installed with the
+rest of the AWS configuration, which is not in this repository, and not by
+`upload.sh`.
 
 ## Licence
 
